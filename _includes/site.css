@@ -10,7 +10,6 @@
   --line: #e6e0d8;
   --link: #cf1b0d; /* 5.24:1 on --bg. The logo's own red is 4.44:1, so it stays in the mark */
   --under: #bab5b0; /* the underline of a dark link */
-  --under-link: #e7958d; /* and of a red one */
   --red: #e41f10;
   --round: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -26,7 +25,6 @@
     --line: #322c28;
     --link: #ff7a66;
     --under: #57524c;
-    --under-link: #7f4238;
   }
 }
 
@@ -48,17 +46,18 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Links. Every link is underlined, thinly, so none is found by colour alone. A link in text or on
-   the contact lines is red. A link that moves around this site (a post's title in a list, newer
-   and older, every post) is dark, and its underline grey. Under the pointer either is red with a
-   red underline. The mark and the name beside it are the way home, and are not underlined. */
+/* Links. Every link is the colour of the text around it and underlined, thinly. The underline is
+   red in text and on the contact lines, and grey on a link that moves around this site (a post's
+   title in a list, newer and older, every post). Under the pointer any link is red, underline and
+   all. The mark and the name beside it are the way home, and are not underlined. */
 a {
-  color: var(--link);
-  text-decoration: underline 1px var(--under-link);
+  color: inherit;
+  text-decoration: underline 1px var(--link);
   text-underline-offset: 0.22em;
 }
 
 a:hover {
+  color: var(--link);
   text-decoration-color: currentColor;
 }
 
