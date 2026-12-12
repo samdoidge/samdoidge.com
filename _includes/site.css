@@ -355,6 +355,12 @@ article h1,
   margin: 0 auto 1.2em;
 }
 
+/* A post asks for a half-width image with ?style=fifty on its address. Never under 260px, so it
+   still reads on a phone. */
+.entry img[src$='fifty'] {
+  max-width: max(50%, 260px);
+}
+
 .entry p > img {
   margin-bottom: 0;
 }
@@ -557,10 +563,6 @@ article h1,
     max-width: 120%;
     margin-left: 50%;
     transform: translateX(-50%);
-  }
-
-  .entry img[src$='fifty'] {
-    max-width: 50%;
   }
 }
 

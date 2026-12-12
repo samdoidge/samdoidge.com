@@ -6,7 +6,7 @@ image: /assets/bitcoin.png
 ---
 
 <p style="text-align: center">
-	<img src="/assets/bitcoin.png?style=fifty">
+	<img src="/assets/bitcoin-logo.png?style=fifty">
 </p>
 
 I've been meaning to write this down for a while. As Bitcoin hits the $1400 USD mark, I thought now is a good time.
