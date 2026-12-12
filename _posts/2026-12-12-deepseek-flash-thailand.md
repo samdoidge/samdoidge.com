@@ -46,9 +46,22 @@ OpenRouter's long-output numbers were roughly right. Its short-turn numbers were
 
 *Live rows when I rechecked: DeepSeek 144 t/s and Doubleword 195 t/s. The claim column above is the earlier snapshot. The figures move. [Full size.](/assets/openrouter-deepseek-providers.png)*
 
+## Cost
+
+Median of the same long-output runs. The 1k figure includes input, output and cache at each route's listed price.
+
+| Route | Output $/1M | Measured cost / 1k |
+|---|---:|---:|
+| Relace | $0.10 | $0.00012 |
+| DeepSeek direct | $0.60 | $0.00061 |
+| Doubleword | $0.84 | $0.00085 |
+| Baseten Fast | $2.40 | $0.00243 |
+
+DeepSeek direct was off-peak; its peak output price is $1.20/M.
+
 ## Decision
 
-Use direct DeepSeek for short interactive turns: it starts first. Use Doubleword for long generation: 313 t/s, consistent, and 4.31s per 1,000 output tokens against 6.93s direct. Baseten Fast is faster when warm, but its cold starts make it a bad default. Relace is not worth it here: slower than Doubleword and barely faster than direct on long output.
+Use direct DeepSeek for short interactive turns: it starts first. For long outputs, Relace is the cheap option: about 5x cheaper than direct and slightly faster. Doubleword is the speed option: about 1.5x faster than Relace for about 7x the cost. Baseten Fast is fastest when warm, but it costs about 20x Relace and cold-starts badly. So: direct for short turns, Relace for cheap long batches, Doubleword for long work I'm waiting on.
 
 ## Method
 
@@ -58,4 +71,4 @@ Use direct DeepSeek for short interactive turns: it starts first. Use Doubleword
 
 ## Caveats
 
-Five runs per route (ten for Baseten long), one machine, one Thai network, one afternoon. The local model is `deepseek/deepseek-v4-flash`; the OpenRouter lanes use `deepseek/deepseek-v4.1-flash-1017`. Same family, not a proven identical snapshot. Cost is left out because Claude's figures would be list-price estimates, not Max-plan bills.
+Five runs per route (ten for Baseten long), one machine, one Thai network, one afternoon. The local model is `deepseek/deepseek-v4-flash`; the OpenRouter lanes use `deepseek/deepseek-v4.1-flash-1017`. Same family, not a proven identical snapshot. Costs are omp's estimates from each route's listed prices. Claude is excluded because Max covers it.
