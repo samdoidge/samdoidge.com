@@ -18,6 +18,8 @@ I tested five routes for omp on two small tasks: direct DeepSeek, OpenRouter's R
 
 Cells are wall / model time, median of five runs. Wall includes omp startup and tool execution; model time is omp's per-turn `message.duration`.
 
+Speed compounds. A long omp session is hundreds of turns; an extra second per turn becomes minutes of waiting. Cost per token is not the only number that matters.
+
 ## Method
 
 - Arithmetic: `17*23`, one model call, no tools. File write: one `write` call, then `DONE` (two model calls).
@@ -33,4 +35,4 @@ Doubleword was the best OpenRouter route and close on the file task. Relace had 
 
 Five runs per route, one machine, one Thai network, one afternoon. The local model is `deepseek/deepseek-v4-flash`; the OpenRouter lanes use `deepseek/deepseek-v4.1-flash-1017`. Same family, not a proven identical snapshot. Cost is left out because Claude's figures would be list-price estimates, not Max-plan bills.
 
-OpenRouter's own provider timings will not match these numbers exactly. OpenRouter measures on its side; these are end-to-end from Thailand, including the last mile, omp's prompt, and cache state. Being in Asia explains some of the gap, not all of it: prompt size, cache hits, time of day, and provider load move the numbers too.
+OpenRouter's own route timings are not ground truth. They are measured on its side and may be aggregated or reported differently; some may be misreported. These numbers are end-to-end from Thailand, including the last mile, omp's prompt, and cache state. Being in Asia explains some of the gap, not all of it: prompt size, cache hits, time of day, and provider load move the numbers too.
