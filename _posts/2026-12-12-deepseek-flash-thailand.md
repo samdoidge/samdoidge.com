@@ -26,14 +26,15 @@ Cells are wall / model time, median of five runs. Wall includes omp startup and 
 
 OpenRouter's provider table for the same model reported these generation speeds on 12 December 2026. I checked again while writing this; the live table had already moved.
 
-| Provider | Claimed | Recheck |
+| Provider | Claim | Recheck |
 |---|---:|---:|
-| Baseten Fast | 603 t/s | 596 t/s |
 | Doubleword | 331 t/s | 195 t/s |
 | Relace | 201 t/s | 201 t/s |
 | DeepSeek direct | 161 t/s | 144 t/s |
 
-OpenRouter's latency figure for DeepSeek also moved, from 1.04s to 1.17s. These are generation speeds, not time to finish a turn. In my runs, Doubleword and Relace were both slower end-to-end than direct DeepSeek, despite OpenRouter's claimed generation speed. I treat the table as a hint, not ground truth.
+OpenRouter also claims 603 t/s for Baseten Fast, which I did not test. Every figure in this table is OpenRouter's, not mine; the measured table above is the only one I ran. OpenRouter's latency figure for DeepSeek also moved, from 1.04s to 1.17s.
+
+These are generation speeds, not time to finish a turn. DeepSeek won my runs because it started sooner: 550ms to first token on arithmetic, against 925ms for Doubleword and 1,345ms for Relace. A higher generation rate after a slower start does not make a short turn faster. I treat OpenRouter's table as a hint, not ground truth.
 
 ![OpenRouter provider table showing DeepSeek at 144 tokens per second and Doubleword at 195 tokens per second](/assets/openrouter-deepseek-providers.png)
 
