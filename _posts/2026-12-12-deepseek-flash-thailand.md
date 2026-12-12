@@ -32,3 +32,5 @@ Doubleword was the best OpenRouter route and close on the file task. Relace had 
 ## Caveats
 
 Five runs per route, one machine, one Thai network, one afternoon. The local model is `deepseek/deepseek-v4-flash`; the OpenRouter lanes use `deepseek/deepseek-v4.1-flash-1017`. Same family, not a proven identical snapshot. Cost is left out because Claude's figures would be list-price estimates, not Max-plan bills.
+
+OpenRouter's own provider timings will not match these numbers exactly. OpenRouter measures on its side; these are end-to-end from Thailand, including the last mile, omp's prompt, and cache state. Being in Asia explains some of the gap, not all of it: prompt size, cache hits, time of day, and provider load move the numbers too.
