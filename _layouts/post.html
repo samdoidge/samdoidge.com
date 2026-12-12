@@ -10,8 +10,8 @@ layout: default
   <div class="entry">{{ content }}</div>
 
   <nav class="more" aria-label="More writing">
-    {% if page.next %}<a href="{{ page.next.url }}"><small>Newer</small> {{ page.next.title }}</a>{% endif %}
-    {% if page.previous %}<a href="{{ page.previous.url }}"><small>Older</small> {{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url }}"><small>Newer</small><span>{{ page.next.title }}</span></a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url }}"><small>Older</small><span>{{ page.previous.title }}</span></a>{% endif %}
   </nav>
 
   <footer>{% include contact.html %}</footer>

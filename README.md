@@ -38,6 +38,15 @@ docker run --rm -v "$PWD":/site -w /site ruby:3.3 bundle update
 
 Or target specific gems: `... bundle update --conservative <gem> <gem>`.
 
+## Design rules
+
+- **Red** belongs to the mark, to links in text, to the contact lines, and to list bullets and quote rules. Headings, post titles and navigation are dark.
+- **Links** are always underlined, thinly. In text and on the contact lines they are red. Links that move around the site (a post's title in a list, newer and older, every post) are dark with a grey underline. Any link turns red under the pointer. The mark and the name beside it are the way home and are not underlined.
+- **A link standing on its own line** is at least 44px tall to tap.
+- **Type:** headings in the rounded face, text in the system's sans, code in its mono. One text column, 680px at most.
+- **Motion:** only the mark moves, and not at all when the reader asks for reduced motion. No script.
+- **Wide images** in a post may reach 68px into each margin on a wide screen; the mark sits beyond that.
+
 ## Logo
 
 `assets/logo/` holds the logo for use anywhere, as SVG and PNG:
