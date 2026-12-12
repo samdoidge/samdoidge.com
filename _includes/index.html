@@ -1,3 +1,3 @@
-<li>
-  <a href="{{ include.post.url }}"><span>{{ include.post.title }}</span> <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%Y' }}</time></a>
-</li>
+{% assign year = include.post.date | date: '%Y' %}<li>
+  <a href="{{ include.post.url }}"><span>{{ include.post.title }}</span> <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}"{% if year == shown_year %} class="same"{% endif %}>{{ year }}</time></a>
+</li>{% assign shown_year = year %}

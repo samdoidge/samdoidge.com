@@ -6,7 +6,10 @@
   <div class="wrap">
     {% include header.html %}
 
-    <main>{{ content }}</main>
+    <main>
+      {{ content }}
+      <footer>{% include contact.html %}</footer>
+    </main>
   </div>
 </body>
 

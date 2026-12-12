@@ -15,5 +15,3 @@ Previously I've contracted at an investment fund, and launched a football simula
   {% for post in site.posts %}{% if forloop.index <= 3 or post.featured %}{% include index.html post=post %}{% endif %}{% endfor %}
 </ul>
 <p class="all"><a href="/writing">All {{ site.posts.size }} posts, {{ site.posts.last.date | date: '%Y' }} to {{ site.posts.first.date | date: '%Y' }}</a></p>
-
-{% include contact.html %}

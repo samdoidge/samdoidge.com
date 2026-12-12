@@ -12,7 +12,6 @@ layout: default
   <nav class="more" aria-label="More writing">
     {% if page.next %}<a href="{{ page.next.url }}"><small>Newer</small><span>{{ page.next.title }}</span></a>{% endif %}
     {% if page.previous %}<a href="{{ page.previous.url }}"><small>Older</small><span>{{ page.previous.title }}</span></a>{% endif %}
+    <a href="/writing"><small>All writing</small><span>{{ site.posts.size }} posts, {{ site.posts.last.date | date: '%Y' }} to {{ site.posts.first.date | date: '%Y' }}</span></a>
   </nav>
-
-  <footer>{% include contact.html %}</footer>
 </article>

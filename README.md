@@ -42,6 +42,7 @@ Or target specific gems: `... bundle update --conservative <gem> <gem>`.
 
 - **Red** belongs to the mark, to the underline of a link in text or on the contact lines, and to list bullets and quote rules. All text is dark, links included.
 - **Links** are the colour of the text around them and always underlined, thinly. The underline is red in text and on the contact lines, and grey on links that move around the site (a post's title in a list, newer and older, every post). Any link turns red under the pointer. The mark and the name beside it are the way home and are not underlined.
+- **Navigation:** the mark and the name lead home from every page. A short list of posts ends with the way to all of them: under home's list, and beside a post's newer and older. A list shows each year once. The contact lines close every page, from the default layout.
 - **A link standing on its own line** is at least 44px tall to tap.
 - **Type:** headings in the rounded face, text in the system's sans, code in its mono. One text column, 680px at most.
 - **Motion:** only the mark moves, and not at all when the reader asks for reduced motion. No script.

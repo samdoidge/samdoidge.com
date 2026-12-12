@@ -294,7 +294,8 @@ article h1,
   font: inherit;
 }
 
-/* A table is as wide as its figures need and scrolls inside itself; a figure never breaks. */
+/* A table is as wide as its figures need and scrolls inside itself. A figure never breaks; a
+   column's heading may, so a long heading cannot push the figures off a phone. */
 .entry table {
   display: block;
   width: max-content;
@@ -317,6 +318,7 @@ article h1,
   border-bottom-color: var(--ink);
   font-size: 0.85em;
   color: var(--muted);
+  vertical-align: bottom;
 }
 
 .entry th:last-child,
@@ -326,7 +328,22 @@ article h1,
 
 .entry [style*='right'] {
   padding-left: 10px;
+}
+
+.entry td[style*='right'] {
   white-space: nowrap;
+}
+
+/* The narrowest phones: tighter columns, so three columns of figures fit at 375. */
+@media (max-width: 380px) {
+  .entry th,
+  .entry td {
+    padding-right: 8px;
+  }
+
+  .entry [style*='right'] {
+    padding-left: 4px;
+  }
 }
 
 /* Post images: centred at their natural size, never upscaled. */
@@ -398,6 +415,11 @@ article h1,
   text-underline-offset: 0.22em;
 }
 
+/* A year is shown on the first post of that year only, so the years read as landmarks. */
+.index .same {
+  visibility: hidden;
+}
+
 .index time {
   flex: none;
   order: -1;
@@ -441,7 +463,7 @@ article h1,
   display: flex;
   flex-wrap: wrap;
   column-gap: 28px;
-  margin: 2.6em 0 0;
+  margin: 3.4em 0 0;
 }
 
 .more {
@@ -466,7 +488,7 @@ article h1,
   font-weight: 400;
 }
 
-.more + footer .contact {
+.reading .contact {
   margin-top: 0.6em;
 }
 
