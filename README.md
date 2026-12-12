@@ -37,3 +37,15 @@ docker run --rm -v "$PWD":/site -w /site ruby:3.3 bundle update
 ```
 
 Or target specific gems: `... bundle update --conservative <gem> <gem>`.
+
+## Logo
+
+`assets/logo/` holds the logo for use anywhere, as SVG and PNG:
+
+- `samdoidge-mark`: the red disc and S. `-ink` is one colour, `-reversed` is for dark or red grounds, `samdoidge-s` is the S alone.
+- `samdoidge-avatar`: a full red square, for profile pictures. A round crop gives the disc with no white ring.
+- `samdoidge-mark-small`: the S a fifth larger in the disc, for tab icons (`assets/img/favicon.*` are made from it).
+- `samdoidge-lockup`: the mark and the name. The name is Fredoka SemiBold (SIL Open Font License) written as outlines.
+- `samdoidge-share-1200x630.png`: the picture a link to the site shows when shared, unless a post sets its own `image`.
+
+The S is drawn by `tools/redraw.py` from a render of the older traced logo (see git history of `assets/img/logo.svg`); `tools/kit.py` writes the SVGs. PNGs are the SVGs drawn in a browser at each size.
