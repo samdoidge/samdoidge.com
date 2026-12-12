@@ -117,7 +117,7 @@ a:hover {
 main {
   grid-column: 1 / -1;
   min-width: 0;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .home .mark {
@@ -211,6 +211,11 @@ article h1,
 
 .lead {
   margin-bottom: 0.7em;
+}
+
+/* A post's date belongs to its title, so it sits close under it. */
+.post h1 {
+  margin-bottom: 10px;
 }
 
 .meta {
@@ -506,24 +511,24 @@ article h1,
   .wrap {
     grid-template-columns: 1fr minmax(0, 680px) 1fr;
     align-items: start;
-    column-gap: 44px;
+    column-gap: 32px;
     max-width: none;
-    padding: 76px 20px 110px;
+    padding: 48px 20px 110px;
+  }
+
+  /* Home is where the mark is biggest, with more air round it. */
+  .home .wrap {
+    column-gap: 44px;
+    padding-top: 76px;
   }
 
   .mark {
     position: sticky;
-    top: 44px;
+    top: 48px; /* the page's top padding, so the mark does not slide before it sticks */
     grid-row: 1 / span 2;
     justify-self: end;
-    width: 64px;
-    height: 64px;
-  }
-
-  /* Beside a post the mark sits 96px out: a wide image reaches 68px into the margin, the reading
-     line 6px beyond the disc, and the rest is air. 1060px is the narrowest screen that fits. */
-  .reading .wrap {
-    column-gap: 96px;
+    width: 56px;
+    height: 56px;
   }
 
   .name,
@@ -533,7 +538,7 @@ article h1,
 
   .name {
     font-size: 22px;
-    line-height: 64px;
+    line-height: 56px;
   }
 
   .name a {
@@ -541,10 +546,19 @@ article h1,
   }
 
   main {
+    margin-top: 24px;
+  }
+
+  .post h1 {
+    margin-bottom: 12px;
+  }
+
+  .home main {
     margin-top: 44px;
   }
 
   .home .mark {
+    top: 76px;
     width: 104px;
     height: 104px;
   }
@@ -556,13 +570,6 @@ article h1,
 
   .more {
     grid-template-columns: 1fr 1fr;
-  }
-
-  /* Wide images may break out of the text column, still centred. */
-  .entry img {
-    max-width: 120%;
-    margin-left: 50%;
-    transform: translateX(-50%);
   }
 }
 
