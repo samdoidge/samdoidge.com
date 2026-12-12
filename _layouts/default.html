@@ -2,11 +2,11 @@
 <html lang="en">
 {% include head/head.html %}
 
-<body>
-  <div class="container">
+<body{% if page.url == "/" %} class="home"{% elsif page.layout == "post" %} class="reading"{% endif %}>
+  <div class="wrap">
     {% include header.html %}
 
-    <div id="content">{{ content }}</div>
+    <main>{{ content }}</main>
   </div>
 </body>
 

@@ -12,6 +12,9 @@ permalink: /:title
 exclude:
   - Gemfile
   - Gemfile.lock
+  - README.md
+  - docker-compose.yml
+  - tools
 
 sass:
   sass_dir: /assets/sass/

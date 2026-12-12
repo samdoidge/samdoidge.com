@@ -1,0 +1,536 @@
+/* The whole site's styles, inlined into every page by head/styles.html: one request a page.
+   Plain CSS on purpose. GitHub Pages builds with an old Sass, which mangles min() and clamp(). */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbf9f6;
+  --panel: #f2eee8;
+  --ink: #221e1b;
+  --muted: #6a625b;
+  --line: #e6e0d8;
+  --link: #cf1b0d; /* 5.24:1 on --bg. The logo's own red is 4.44:1, so it stays in the mark */
+  --red: #e41f10;
+  --round: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --panel: #231f1c;
+    --ink: #efe9e2;
+    --muted: #a69d93;
+    --line: #322c28;
+    --link: #ff7a66;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.07em;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Frame: the mark and the name share a row on a phone; on a wide screen the mark hangs in the left
+   margin and stays there down the page. */
+
+.wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 20px 72px;
+}
+
+.mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.name {
+  margin: 0;
+  font: 800 21px/1.1 var(--round);
+  letter-spacing: -0.01em;
+  font-synthesis: none;
+}
+
+.name a {
+  display: inline-block;
+  padding: 11px 0;
+  color: inherit;
+}
+
+main {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-top: 36px;
+}
+
+.home .mark {
+  width: 72px;
+  height: 72px;
+}
+
+.home .name {
+  font-size: 27px;
+}
+
+/* The mark. It grows from a point, then the S unfurls from its own middle. */
+
+.disc {
+  transform-origin: 77px 77px;
+  animation: seed 0.55s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+}
+
+.pen {
+  stroke-dasharray: 100 100;
+  animation: unfurl 0.95s 0.25s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+
+/* A second animation is added on hover, so leaving does not restart the first. */
+@media (hover: hover) {
+  .mark:hover .pen {
+    animation: unfurl 0.95s 0.25s cubic-bezier(0.3, 0.7, 0.2, 1) backwards, again 0.95s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+
+.home .mark svg {
+  animation: breathe 10s 1.6s ease-in-out infinite;
+}
+
+.ring {
+  display: none;
+}
+
+@keyframes seed {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes unfurl {
+  from {
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: -50;
+  }
+}
+
+@keyframes again {
+  from {
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: -50;
+  }
+}
+
+@keyframes breathe {
+  40% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes read {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Type */
+
+h1,
+h2,
+h3,
+.lead {
+  font-family: var(--round);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* Arial Rounded, the fallback where ui-rounded is missing, has one weight: never fake a bolder one. */
+  font-synthesis: none;
+}
+
+article h1,
+.lead {
+  margin: 0 0 0.45em;
+  font-size: clamp(30px, 8.2vw, 46px);
+  line-height: 1.08;
+}
+
+.lead {
+  margin-bottom: 0.7em;
+}
+
+.meta {
+  margin: 0 0 2em;
+  color: var(--muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry h2 {
+  margin: 2em 0 0.5em;
+  font-size: 1.4em;
+  line-height: 1.2;
+}
+
+.entry h3 {
+  margin: 1.8em 0 0.5em;
+  font-size: 1.15em;
+  line-height: 1.25;
+}
+
+.entry h4,
+.entry h5,
+.entry h6 {
+  margin: 1.6em 0 0.4em;
+  font-size: 1em;
+}
+
+.entry p,
+.entry ul,
+.entry ol,
+.entry blockquote,
+.entry pre,
+.entry table {
+  margin: 0 0 1.2em;
+}
+
+.entry ul,
+.entry ol {
+  padding-left: 1.3em;
+}
+
+.entry li {
+  margin-bottom: 0.4em;
+}
+
+.entry li::marker {
+  color: var(--red);
+}
+
+.entry blockquote {
+  padding-left: 18px;
+  border-left: 3px solid var(--red);
+  color: var(--muted);
+}
+
+.entry hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.entry code {
+  padding: 0.12em 0.36em;
+  border-radius: 5px;
+  background: var(--panel);
+  font: 0.84em var(--mono);
+}
+
+.entry pre {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--panel);
+  overflow: auto;
+  font: 14px/1.55 var(--mono);
+}
+
+.entry pre code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+
+/* A table is as wide as its figures need and scrolls inside itself; a figure never breaks. */
+.entry table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry th,
+.entry td {
+  padding: 9px 14px 9px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.entry th {
+  border-bottom-color: var(--ink);
+  font-size: 0.85em;
+  color: var(--muted);
+}
+
+.entry th:last-child,
+.entry td:last-child {
+  padding-right: 0;
+}
+
+.entry [style*='right'] {
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+/* Post images: centred at their natural size, never upscaled. */
+.entry img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 1.2em;
+}
+
+.entry p > img {
+  margin-bottom: 0;
+}
+
+.entry iframe {
+  max-width: 100%;
+}
+
+.embed-container {
+  position: relative;
+  height: 0;
+  margin-bottom: 1.2em;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+}
+
+.embed-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lists of posts */
+
+.entry .label {
+  margin: 3.2em 0 0.9em;
+  color: var(--muted);
+  font: 700 13px/1 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.entry .index {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.index li {
+  margin: 0;
+}
+
+.index a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.index time {
+  color: var(--muted);
+  font-size: 0.82em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.index a:hover {
+  text-decoration: none;
+}
+
+.index a:hover span {
+  color: var(--link);
+}
+
+.all {
+  margin: 0;
+}
+
+.all a,
+.contact a {
+  display: inline-block;
+  padding: 11px 0;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  margin: 2.6em 0 0;
+}
+
+.more {
+  display: grid;
+  gap: 0 32px;
+  margin-top: 3.4em;
+  border-top: 1px solid var(--line);
+}
+
+.more a {
+  padding: 16px 0 6px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.more small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.more a:hover {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.more + footer .contact {
+  margin-top: 0.6em;
+}
+
+@media (min-width: 940px) {
+  body {
+    font-size: 19px;
+  }
+
+  .wrap {
+    grid-template-columns: 1fr minmax(0, 680px) 1fr;
+    align-items: start;
+    column-gap: 44px;
+    max-width: none;
+    padding: 76px 20px 110px;
+  }
+
+  .mark {
+    position: sticky;
+    top: 44px;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    width: 64px;
+    height: 64px;
+  }
+
+  .name,
+  main {
+    grid-column: 2;
+  }
+
+  .name {
+    font-size: 22px;
+    line-height: 64px;
+  }
+
+  .name a {
+    padding: 0;
+  }
+
+  main {
+    margin-top: 44px;
+  }
+
+  .home .mark {
+    width: 104px;
+    height: 104px;
+  }
+
+  .home .name {
+    font-size: 30px;
+    line-height: 104px;
+  }
+
+  .more {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Wide images may break out of the text column, still centred. */
+  .entry img {
+    max-width: 120%;
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .entry img[src$='fifty'] {
+    max-width: 50%;
+  }
+}
+
+/* On a wide screen a post's mark stays beside the text, and a line is drawn round it as far as
+   the page has been read. Browsers without scroll timelines show the mark alone. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 940px) {
+    .reading .ring {
+      display: block;
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 5;
+      stroke-dasharray: 100 100;
+      stroke-dashoffset: 100;
+      transform: rotate(-90deg);
+      transform-origin: 77px 77px;
+      animation: read linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

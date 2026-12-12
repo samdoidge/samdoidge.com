@@ -1,4 +1,3 @@
-<div class="metadata">
-	<time class="metadata__time updated" datetime="{{ page.date | date_to_xmlschema }}" pubdate>{{ page.date | date: "%b
-		%-d, %Y" }}{% if page.meta %} • {{ page.meta }}{% endif %}</time>
-</div>
+<p class="meta">
+  <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% if page.meta %} · {{ page.meta }}{% endif %}
+</p>

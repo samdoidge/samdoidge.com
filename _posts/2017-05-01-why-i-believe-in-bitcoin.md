@@ -1,4 +1,5 @@
 ---
+featured: true
 layout: post
 title: 'Why I believe in Bitcoin'
 image: /assets/bitcoin.png

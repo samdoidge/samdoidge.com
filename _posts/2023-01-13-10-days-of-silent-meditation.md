@@ -1,4 +1,5 @@
 ---
+featured: true
 layout: post
 title: '10 Days of silent meditation'
 ---

@@ -4,20 +4,16 @@ title: About
 permalink: /
 ---
 
-My current focus is exploring what comes from within.
-
+<p class="lead">My current focus is exploring what comes from within.</p>
 
 Recently I've created a platform to identify the best investments within the UK property market.
 
 Previously I've contracted at an investment fund, and launched a football simulation game enjoyed by thousands. In a past life I developed a Bitcoin investment application, and worked at a cryptocurrency startup.
 
+<h2 class="label">Writing</h2>
+<ul class="index">
+  {% for post in site.posts %}{% if forloop.index <= 3 or post.featured %}{% include index.html post=post %}{% endif %}{% endfor %}
+</ul>
+<p class="all"><a href="/writing">All {{ site.posts.size }} posts, {{ site.posts.last.date | date: '%Y' }} to {{ site.posts.first.date | date: '%Y' }}</a></p>
 
-##### Posts
-* <a href="/10-days-of-silent-meditation">10 Days of silent meditation</a>
-* <a href="/why-i-believe-in-bitcoin">Why I believe in Bitcoin</a>
-
-<p class="contact">
-  <a href="mailto:sam@samdoidge.com">sam@samdoidge.com</a>
-  <br />
-  <a href="https://github.com/samdoidge">github.com/samdoidge</a>
-</p>
+{% include contact.html %}

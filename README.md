@@ -15,6 +15,19 @@ Prerequisites: [Docker](https://www.docker.com/).
 
 Gems are cached in a Docker volume, so the first run is slow and later runs are fast.
 
+Without Docker, a one-off build takes a private gem folder and no Bundler:
+
+```sh
+GEM_HOME=~/.gems-jekyll gem install jekyll --no-document
+GEM_HOME=~/.gems-jekyll JEKYLL_NO_BUNDLER_REQUIRE=true ~/.gems-jekyll/bin/jekyll build
+```
+
+GitHub Pages serves `/name` from `name.html`; a plain file server does not, so serve `_site` with one that does.
+
+## Styles and the mark
+
+All styles live in `_includes/site.css` and are inlined into every page, so a page is one request. The S in the header is `_includes/mark.html`: the logo's own outline, revealed through a mask whose stroke is the letter's centreline (`tools/centreline.py` fits it from a render of `assets/img/logo.svg`).
+
 ## Updating dependencies
 
 To update the `Gemfile.lock` (e.g. for Dependabot alerts), run bundler inside a Ruby container:
