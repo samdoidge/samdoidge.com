@@ -55,7 +55,7 @@ The flex lane held up on throughput: 216 requests at 357 t/s, at the same cost p
 
 That catch showed up on 13 December. One Particle Flex agent hit repeated 429s for about 26 minutes and exhausted 10 retries before recovering. The direct agent had none. OpenRouter's endpoint status stayed green, so this was Particle throttling the key, likely because two flex agents were running at once. Flex is for long runs, not interactive turns, and one at a time.
 
-I now have omp fall back to direct DeepSeek on a 429. The OpenRouter pin stays strict, so it never moves to another OpenRouter provider; the fallback is direct, at the same thinking effort. On a test one-shot, the flex request got a 429 and the same turn finished on direct in 0.4s. I also cap in-flight Particle requests to one, so two flex agents queue instead of colliding.
+I now have omp fall back to direct DeepSeek on a 429. The switch is temporary: `fallbackRevertPolicy: cooldown-expiry` restores Particle after its cooldown expires, so a later turn tries the cheap lane again. If Particle is still throttled, it falls back again. The OpenRouter pin stays strict, so it never moves to another OpenRouter provider; the fallback is direct, at the same thinking effort. On a test one-shot, the flex request got a 429 and the same turn finished on direct in 0.4s. I also cap in-flight Particle requests to one, so two flex agents queue instead of colliding.
 
 ## What I run
 
@@ -106,6 +106,7 @@ retry:
     "openrouter-particle-flex/deepseek/deepseek-v4.1-flash-1017":
       - "deepseek/deepseek-v4-flash"
   rateLimitWalksChain: true
+  fallbackRevertPolicy: cooldown-expiry
 providers:
   maxInFlightRequests:
     openrouter-particle-flex: 1
