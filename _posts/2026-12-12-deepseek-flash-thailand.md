@@ -55,6 +55,8 @@ The flex lane held up on throughput: 216 requests at 357 t/s, at the same cost p
 
 That catch showed up on 13 December. One Particle Flex agent hit repeated 429s for about 26 minutes and exhausted 10 retries before recovering. The direct agent had none. OpenRouter's endpoint status stayed green, so this was Particle throttling the key, likely because two flex agents were running at once. Flex is for long runs, not interactive turns, and one at a time.
 
+I now have omp fall back to direct DeepSeek on a 429. The OpenRouter pin stays strict, so it never moves to another OpenRouter provider; the fallback is direct, at the same thinking effort. On a test one-shot, the flex request got a 429 and the same turn finished on direct in 0.4s. I also cap in-flight Particle requests to one, so two flex agents queue instead of colliding.
+
 ## What I run
 
 Direct DeepSeek at high thinking is the default:
@@ -95,6 +97,20 @@ providers:
 omp --model 'Particle Flex'
 ```
 
+The fallback and concurrency cap live in the main config:
+
+```yaml
+# ~/.omp/agent/config.yml
+retry:
+  fallbackChains:
+    "openrouter-particle-flex/deepseek/deepseek-v4.1-flash-1017":
+      - "deepseek/deepseek-v4-flash"
+  rateLimitWalksChain: true
+providers:
+  maxInFlightRequests:
+    openrouter-particle-flex: 1
+```
+
 For hard one-shots I raise thinking:
 
 ```bash
@@ -110,7 +126,7 @@ I keep Relace for output-heavy batches with small context. I would use Ionstream
 | Workload | Pick |
 |---|---|
 | Short interactive | Direct DeepSeek, high |
-| Long agent run | Particle Flex, one at a time; expect occasional 429s |
+| Long agent run | Particle Flex, one at a time; 429s fall back to direct |
 | Standard-tier speed | Ionstream |
 | Output-heavy batch | Relace standard |
 | Hard one-shot | Max thinking |
