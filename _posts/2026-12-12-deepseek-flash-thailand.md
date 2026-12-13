@@ -4,71 +4,119 @@ title: "DeepSeek Flash: direct vs OpenRouter vs Claude"
 meta: "Thailand"
 ---
 
-Speed is an important factor for me when using AI agents. Some runs are hours long, or overnight. To check I'm working as time-efficiently as possible, I delved into the provider reports on OpenRouter. Currently using DeepSeek directly, among other providers, I was encouraged to see some providers report more tokens per second than the already-fast DeepSeek.
+*Updated 13 December 2026. Short version: direct DeepSeek at high thinking is my default. Particle AI Flex is the one alternative I use for long agent runs. Relace's cheap output is a trap on cache-heavy work.*
 
-Measuring myself on short tasks, I was less enthused. Then I tested longer outputs, and the picture split: OpenRouter's sustained generation claims mostly held up, but first-token latency decided the short turns.
+Provider tables sell tokens per second. That is not what you feel. On a short turn you feel the first token. On a long run you feel the decode rate. On an agent loop you pay for the cache.
 
-**Direct DeepSeek wins short turns. Doubleword wins long outputs on consistency. Baseten Fast is fastest when it starts, but it often does not.**
+## Pricing with caching
 
-## Short turns
+My real traffic is 99.6% cache hits. Over 21 hours: 1.62M uncached input, 403M cache reads, 1.35M output, 1,475 requests. Cache reads were 53% of the bill, output 36%, input 11%. Direct DeepSeek cost about **$2.26**, or **$0.0015 per request**.
 
-| Route | Arithmetic | File write |
+Applying each route's prices to that mix:
+
+| Route | Real-mix cost | vs direct |
 |---|---:|---:|
-| DeepSeek direct | **0.79s / 571ms** | **2.17s / 1.92s** |
-| OpenRouter / Doubleword | 1.14s / 926ms | 2.46s / 2.20s |
-| OpenRouter / Relace | 1.57s / 1.36s | 3.36s / 3.12s |
-| OpenRouter / Baseten Fast | 1.79s / 1.55s | 9.53s / 9.29s |
-| Claude Sonnet 5.5 | 1.26s / 1.03s | 5.03s / 4.77s |
-| Claude Opus 5.5 | 1.42s / 1.19s | 3.62s / 3.38s |
+| Direct DeepSeek | $2.26 | baseline |
+| Particle AI Flex | $2.29 | +1% |
+| Relace | $2.68 | +18% |
+| Doubleword | $3.17 | +40% |
+| Ionstream | $5.41 | +139% |
 
-Cells are wall / model time, median of five runs. Wall includes omp startup and tool execution; model time is omp's per-turn `message.duration`.
+Relace's output is 6x cheaper than direct, but its cache read is 2x direct's. On a 99% cache-hit agent loop it is 18% more expensive, not 5x cheaper. Output price only wins when output dominates and the context is small.
 
-Baseten Fast's short numbers are dominated by cold starts: four of five arithmetic runs were 0.94-1.65s, the fifth waited 11.7s. All five write runs waited 4.5-7.9s for the first token.
+## Speed in practice
 
-## Longer outputs
+Short turns: direct starts in **0.37s**, Particle Flex 0.82s, Relace 1.00s, Ionstream 1.06s. Direct still feels fastest. Claude Sonnet and Opus are on the Max plan; they started at 1.26s and 1.42s in the first run and are excluded from cost.
 
-One no-tool prompt asking for at least 800 words. Five runs per route, ten for Baseten to check its outlier.
+Long outputs, no tools, 800+ words:
 
-| Route | Claim → measured | 1k tokens incl. TTFT |
+| Route | Decode | 1k incl. TTFT | Output $/M |
+|---|---:|---:|---:|
+| Ionstream | **591 t/s** | **2.59s** | $0.62 |
+| Particle AI Flex | 550 t/s | 2.82s | $0.75 |
+| Doubleword | 419 t/s | 3.32s | $0.84 |
+| Relace | 201 t/s | 6.06s | $0.10 |
+| Direct DeepSeek | 171 t/s | 6.93s | $0.60 |
+
+Ionstream is the fastest standard-tier route. Particle Flex is close, on a flex queue. Relace is near the bottom and only wins on output price.
+
+Real usage, from `omp stats` over 12-13 December:
+
+| Metric | Particle Flex | Direct |
 |---|---:|---:|
-| Baseten Fast | 603 → **788 t/s** | **2.93s** |
-| Doubleword | 331 → 313 t/s | 4.31s |
-| Relace | 201 → 191 t/s | 6.48s |
-| DeepSeek direct | 161 → 171 t/s | 6.93s |
+| Requests | 216 | 1,634 |
+| Time to first token | 1.11s | 1.89s |
+| Decode | **357 t/s** | 144 t/s |
+| Duration | **2.72s** | 5.50s |
+| Cache hit | 99.1% | 99.4% |
+| Cost per request | $0.0016 | $0.0015 |
 
-Claim is OpenRouter's 12 December figure; measured is my decode speed. "1k tokens" is first-token time plus 1,000 divided by decode speed, so different output lengths compare fairly.
+The flex lane held up: 216 requests at 357 t/s, at the same cost per request as direct. The catch is lower processing priority. When Particle is busy, the request waits. I pin it with `allow_fallbacks: false`, so a capacity failure is visible, not a silent reroute to a pricier provider.
 
-First-token medians were 0.60s direct, 1.30s Relace, 1.31s Doubleword, and 1.54s Baseten. Baseten's median hides the problem: 2 of 10 runs waited 11.9s and 14.9s for the first token. Doubleword was consistent.
+## What I run
 
-OpenRouter's long-output numbers were roughly right. Its short-turn numbers were not, because generation speed after the first token is only part of the wait. Baseten is the clearest case: very fast once it starts, very slow when it does not.
+Direct DeepSeek at high thinking is the default:
 
-![OpenRouter provider table showing DeepSeek at 144 tokens per second and Doubleword at 195 tokens per second](/assets/openrouter-deepseek-providers.png)
+```yaml
+# ~/.omp/agent/config.yml
+modelRoles:
+  default: deepseek/deepseek-v4-flash:high
+```
 
-*Live rows when I rechecked: DeepSeek 144 t/s and Doubleword 195 t/s. The claim column above is the earlier snapshot. The figures move. [Full size.](/assets/openrouter-deepseek-providers.png)*
+It starts first, it is cheapest on my cache-heavy traffic, and it pays DeepSeek directly. That last part matters to me: the default should support the model, not just a middleman. The OpenRouter lanes are for experiments.
 
-## Cost
+The one alternative I actually use is Particle Flex for long agent runs:
 
-Median of the same long-output runs. The 1k figure includes input, output and cache at each route's listed price.
+```yaml
+# ~/.omp/agent/models.yml (excerpt)
+providers:
+  openrouter-particle-flex:
+    baseUrl: https://openrouter.ai/api/v1
+    api: openai-completions
+    apiKey: OPENROUTER_API_KEY
+    models:
+      - id: deepseek/deepseek-v4.1-flash-1017
+        name: Particle Flex
+        reasoning: true
+        contextWindow: 1048576
+        maxTokens: 32768
+        cost: { input: 0.04, output: 0.75, cacheRead: 0.003 }
+        compat:
+          extraBody:
+            service_tier: flex
+            provider:
+              only: ["particle-ai"]
+              allow_fallbacks: false
+```
 
-| Route | Output $/1M | Measured cost / 1k |
-|---|---:|---:|
-| Relace | $0.10 | $0.00012 |
-| DeepSeek direct | $0.60 | $0.00061 |
-| Doubleword | $0.84 | $0.00085 |
-| Baseten Fast | $2.40 | $0.00243 |
+```bash
+omp --model 'Particle Flex'
+```
 
-DeepSeek direct was off-peak; its peak output price is $1.20/M.
+For hard one-shots I raise thinking:
+
+```bash
+omp --thinking max
+```
+
+Max does not buy reliable quality over high in the controlled studies. It costs more, runs slower and has a worse tail. I use it only when I will read the reasoning. High is the default; low is worth testing for routine work.
+
+I keep Relace for output-heavy batches with small context. I would use Ionstream if I needed standard-tier speed and was willing to pay 2.4x the real-mix cost. I stopped using Baseten Fast: 429s and cold starts.
 
 ## Decision
 
-Use direct DeepSeek for short interactive turns: it starts first. For long outputs, Relace is the cheap option: about 5x cheaper than direct and slightly faster. Doubleword is the speed option: about 1.5x faster than Relace for about 7x the cost. Baseten Fast is fastest when warm, but it costs about 20x Relace and cold-starts badly. So: direct for short turns, Relace for cheap long batches, Doubleword for long work I'm waiting on.
+| Workload | Pick |
+|---|---|
+| Short interactive | Direct DeepSeek, high |
+| Long agent run | Particle Flex, if the flex queue is acceptable |
+| Standard-tier speed | Ionstream |
+| Output-heavy batch | Relace standard |
+| Hard one-shot | Max thinking |
+| Avoid | Baseten Fast |
 
-## Method
+## Method and caveats
 
-- Short: arithmetic (one call) and one `write` call then `DONE` (two calls). Long: one no-tool call asking for 800+ words.
-- Same omp flags, with `--thinking off`. OpenRouter pinned with `provider.only` and `allow_fallbacks: false`; Baseten sorted by throughput. omp's `upstreamProvider` confirmed every run.
-- Claude ran through omp's Anthropic OAuth on a Max plan. All short runs returned the right answer.
-
-## Caveats
-
-Five runs per route (ten for Baseten long), one machine, one Thai network, one afternoon. The local model is `deepseek/deepseek-v4-flash`; the OpenRouter lanes use `deepseek/deepseek-v4.1-flash-1017`. Same family, not a proven identical snapshot. Costs are omp's estimates from each route's listed prices. Claude is excluded because Max covers it.
+- Speed tests: 12-13 December, one machine, one Thai network. Long outputs are five runs for the original routes, two for the new ones. Same omp flags, thinking off, providers pinned.
+- Real usage: `omp stats`, 216 Particle and 1,634 direct requests. Not paired; the task mix differs.
+- Costs are omp estimates from listed prices. The real-mix table uses the 12 December token mix; a full day moves the totals, not the ranking.
+- Claude runs on a Max plan and is excluded from the cost comparison. The model is `deepseek/deepseek-v4.1-flash-1017` on OpenRouter; DeepSeek's direct API calls it `deepseek-flash`, mapped to the same 1017 snapshot.
