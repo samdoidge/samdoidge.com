@@ -51,7 +51,9 @@ Real usage, from `omp stats` over 12-13 December:
 | Cache hit | 99.1% | 99.4% |
 | Cost per request | $0.0016 | $0.0015 |
 
-The flex lane held up: 216 requests at 357 t/s, at the same cost per request as direct. The catch is lower processing priority. When Particle is busy, the request waits. I pin it with `allow_fallbacks: false`, so a capacity failure is visible, not a silent reroute to a pricier provider.
+The flex lane held up on throughput: 216 requests at 357 t/s, at the same cost per request as direct. The catch is lower processing priority. When Particle is busy, the request waits. I pin it with `allow_fallbacks: false`, so a capacity failure is visible, not a silent reroute to a pricier provider.
+
+That catch showed up on 13 December. One Particle Flex agent hit repeated 429s for about 26 minutes and exhausted 10 retries before recovering. The direct agent had none. OpenRouter's endpoint status stayed green, so this was Particle throttling the key, likely because two flex agents were running at once. Flex is for long runs, not interactive turns, and one at a time.
 
 ## What I run
 
@@ -108,7 +110,7 @@ I keep Relace for output-heavy batches with small context. I would use Ionstream
 | Workload | Pick |
 |---|---|
 | Short interactive | Direct DeepSeek, high |
-| Long agent run | Particle Flex, if the flex queue is acceptable |
+| Long agent run | Particle Flex, one at a time; expect occasional 429s |
 | Standard-tier speed | Ionstream |
 | Output-heavy batch | Relace standard |
 | Hard one-shot | Max thinking |
