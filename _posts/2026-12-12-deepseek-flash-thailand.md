@@ -4,7 +4,7 @@ title: "DeepSeek Flash: direct vs OpenRouter vs Claude"
 meta: "Thailand"
 ---
 
-*Updated 13 December 2026. Short version: direct DeepSeek at high thinking is my default. Particle AI Flex is the one alternative I use for long agent runs. Relace's cheap output is a trap on cache-heavy work.*
+*Updated 14 December 2026. Short version: direct DeepSeek at high thinking is my default. Particle AI Flex is the alternative I use for long agent runs. Direct Particle is cheaper again, but it is a separate account and pays Particle, not DeepSeek. Relace's cheap output is a trap on cache-heavy work.*
 
 Provider tables sell tokens per second. That is not what you feel. On a short turn you feel the first token. On a long run you feel the decode rate. On an agent loop you pay for the cache.
 
@@ -23,6 +23,20 @@ Applying each route's prices to that mix:
 | Ionstream | $5.41 | +139% |
 
 Relace's output is 6x cheaper than direct, but its cache read is 2x direct's. On a 99% cache-hit agent loop it is 18% more expensive, not 5x cheaper. Output price only wins when output dominates and the context is small.
+
+### Going direct to Particle
+
+The OpenRouter price is not Particle's own Flex price. Particle's standard rates for DeepSeek V4.1 Flash are $0.05 input, $0.003 cached input and $0.90 output per million. Flex is 50% off, and off-peak is another 50% off before Flex. In my timezone the off-peak window is 08:30-16:00 ICT.
+
+| Route | Input / cached / output | Real-mix cost | vs direct |
+|---|---:|---:|---:|
+| Direct DeepSeek | $0.15 / $0.003 / $0.60 | $2.26 | baseline |
+| OpenRouter Particle Flex | $0.04 / $0.003 / $0.75 | $2.29 | +1% |
+| Particle direct standard, peak | $0.05 / $0.003 / $0.90 | $2.51 | +11% |
+| Particle direct Flex peak, or standard off-peak | $0.025 / $0.0015 / $0.45 | $1.25 | -45% |
+| Particle direct Flex off-peak | $0.0125 / $0.00075 / $0.225 | $0.63 | -72% |
+
+Direct is cheaper. The reliable sweet spot is direct **standard off-peak**: normal priority, no Flex queue, and the same price as Flex at peak. Direct Flex is the cheapest, but Particle says a direct Flex request can wait up to 15 minutes before returning 429, so it is for long runs, not interactive turns. Direct standard at peak is +11% and not worth it unless I need the speed. The catch: direct needs its own prepaid account, and it pays Particle, not DeepSeek. I have not moved the default yet; direct DeepSeek remains the support-the-model choice.
 
 ## Speed in practice
 
@@ -56,6 +70,8 @@ The flex lane held up on throughput: 216 requests at 357 t/s, at the same cost p
 That catch showed up on 13 December. One Particle Flex agent hit repeated 429s for about 26 minutes and exhausted 10 retries before recovering. The direct agent had none. OpenRouter's endpoint status stayed green, so this was Particle throttling the key, likely because two flex agents were running at once. Flex is for long runs, not interactive turns, and one at a time.
 
 I now have omp fall back to direct DeepSeek on a 429. The switch is temporary: `fallbackRevertPolicy: cooldown-expiry` restores Particle after its cooldown expires, so a later turn tries the cheap lane again. If Particle is still throttled, it falls back again. The OpenRouter pin stays strict, so it never moves to another OpenRouter provider; the fallback is direct, at the same thinking effort. On a test one-shot, the flex request got a 429 and the same turn finished on direct in 0.4s. I also cap in-flight Particle requests to one, so two flex agents queue instead of colliding.
+
+As of 14 December, the 429s continue but are fewer: 4 in that day's logs, down from 27 on 13 December. One session fell back at 13:54 ICT and was back on Particle by 14:15 ICT, so the fallback and revert both work in practice.
 
 ## What I run
 
@@ -128,6 +144,8 @@ I keep Relace for output-heavy batches with small context. I would use Ionstream
 |---|---|
 | Short interactive | Direct DeepSeek, high |
 | Long agent run | Particle Flex, one at a time; 429s fall back to direct |
+| Cheaper reliable daytime | Particle direct standard off-peak |
+| Cheapest, can wait | Particle direct Flex off-peak |
 | Standard-tier speed | Ionstream |
 | Output-heavy batch | Relace standard |
 | Hard one-shot | Max thinking |
