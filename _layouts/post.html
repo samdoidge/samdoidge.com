@@ -7,7 +7,7 @@ layout: default
 
   {% include meta.html %}
 
-  <div class="entry">{{ content }}</div>
+  <div class="entry">{{ content | replace: '<table>', '<div class="table"><table>' | replace: '</table>', '</table></div>' }}</div>
 
   <nav class="more" aria-label="More writing">
     {% if page.next %}<a href="{{ page.next.url }}"><small>Newer</small><span>{{ page.next.title }}</span></a>{% endif %}

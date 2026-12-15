@@ -28,6 +28,13 @@ GitHub Pages serves `/name` from `name.html`; a plain file server does not, so s
 
 All styles live in `_includes/site.css` and are inlined into every page, so a page is one request. The S in the header is `_includes/mark.html`: the logo's own outline, revealed through a mask whose stroke is the letter's centreline (`tools/centreline.py` fits it from a render of `assets/img/logo.svg`).
 
+## Parts a post can use
+
+- **The answer first:** `{: .short}` on the line under the opening paragraph puts it on a panel.
+- **Sections beside the text** on a wide screen: `* Contents`, then `{:toc .contents}` on the next line. For long posts.
+- **Two or three key numbers:** `<dl class="stats">` with a `<div><dt>label</dt><dd>number</dd></div>` each.
+- **A dot for every run:** `tools/dots.py` draws the chart in `_includes/charts/` from the CSV in `assets/data/`. Run it again when the CSV changes.
+
 ## Updating dependencies
 
 To update the `Gemfile.lock` (e.g. for Dependabot alerts), run bundler inside a Ruby container:
@@ -40,11 +47,13 @@ Or target specific gems: `... bundle update --conservative <gem> <gem>`.
 
 ## Design rules
 
-- **Red** belongs to the mark, to the underline of a link in text or on the contact lines, and to list bullets and quote rules. All text is dark, links included.
+- **Red** belongs to the mark, to the underline of a link in text or on the contact lines, to list bullets and quote rules, and to the one series a chart is about. All text is dark, links included.
 - **Links** are the colour of the text around them and always underlined, thinly. The underline is red in text and on the contact lines, and grey on links that move around the site (a post's title in a list, newer and older, every post). Any link turns red under the pointer. The mark and the name beside it are the way home and are not underlined.
-- **Navigation:** the mark and the name lead home from every page. A short list of posts ends with the way to all of them: under home's list, and beside a post's newer and older. A list shows each year once. The contact lines close every page, from the default layout.
+- **Navigation:** the mark and the name lead home from every page. A short list of posts ends with the way to all of them: under home's list, and beside a post's newer and older. A list shows each year once, under a hairline. The contact lines close every page, from the default layout.
 - **A link standing on its own line** is at least 44px tall to tap.
-- **Type:** headings in the rounded face, text in the system's sans, code in its mono. One text column, 680px at most.
+- **Type:** headings in the rounded face, text in the system's sans, code in its mono. One text column, 680px at most, at 17px (19px on home on a wide screen).
+- **Sections:** a post's h2 sits on a hairline, so its parts show while scrolling.
+- **Sheets:** tables, code, figures and key numbers sit on a framed sheet (`--surface`, a `--line` border, 12px corners) as wide as the text. A table's headings are on a `--panel` band and its rows are striped. The layouts put the frame round every table, so a post only writes Markdown. A table too wide for a phone scrolls inside its frame.
 - **Motion:** only the mark moves, and not at all when the reader asks for reduced motion. No script.
 - **Spacing** nests on 12 / 24 / 48: the mark and the name are one unit (14px apart on a phone, 32px on a wide screen, 44px on home), the header sits 24 to 28px above a title, and a post's date 10 to 12px under it. Home keeps more air: 76px above and 44px below its header.
 - **Images** stay inside the text column at every width, so nothing reaches the mark in the margin.
