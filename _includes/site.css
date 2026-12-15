@@ -231,6 +231,11 @@ article h1,
   margin-bottom: 0.7em;
 }
 
+/* A title names the page and leaves the stage to the text; home's line is the stage. */
+article h1 {
+  font-size: clamp(30px, 5vw, 40px);
+}
+
 /* A post's date belongs to its title, so it sits close under it. */
 .post h1 {
   margin-bottom: 10px;
@@ -256,6 +261,17 @@ article h1,
   margin: 1.8em 0 0.5em;
   font-size: 1.2em;
   line-height: 1.25;
+}
+
+/* On a phone the title is smaller, so the steps under it are too. */
+@media (max-width: 480px) {
+  .entry h2 {
+    font-size: 22px;
+  }
+
+  .entry h3 {
+    font-size: 18.5px;
+  }
 }
 
 .entry h4,
