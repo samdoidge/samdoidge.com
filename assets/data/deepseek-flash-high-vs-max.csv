@@ -1,0 +1,127 @@
+set,task,effort,run,correct,reasoning_tokens,output_tokens,wall_seconds,cost_usd
+hard,Wildcard matching,high,1,yes,219,390,1.566,0.000304
+hard,Wildcard matching,max,1,yes,763,934,4.248,0.000630
+hard,Minimum window,high,1,yes,333,533,2.173,0.000353
+hard,Minimum window,max,1,yes,324,560,2.107,0.000370
+hard,Valid parentheses,high,1,yes,84,173,1.241,0.000134
+hard,Valid parentheses,max,1,yes,120,206,1.373,0.000154
+hard,HHTH vs THHH,high,1,yes,1362,1474,6.251,0.000912
+hard,HHTH vs THHH,max,1,yes,2145,2312,10.055,0.001414
+hard,Binary strings,high,1,yes,2091,2094,7.432,0.001283
+hard,Binary strings,max,1,yes,1360,1363,5.006,0.000845
+hard,"1,000 divisors",high,1,yes,3333,3337,12.312,0.002028
+hard,"1,000 divisors",max,1,yes,6567,6571,24.515,0.003968
+hard,Diameter-3 trees,high,1,yes,314,316,2.062,0.000220
+hard,Diameter-3 trees,max,1,yes,82,84,1.025,0.000081
+hard,Five-house puzzle,high,1,yes,809,811,3.998,0.000516
+hard,Five-house puzzle,max,1,yes,871,873,4.322,0.000553
+hard,Wildcard matching,max,2,yes,247,418,1.752,0.000283
+hard,Wildcard matching,high,2,yes,247,418,1.702,0.000283
+hard,Minimum window,max,2,yes,350,540,2.159,0.000358
+hard,Minimum window,high,2,yes,44,234,1.476,0.000174
+hard,Valid parentheses,max,2,yes,81,167,1.428,0.000130
+hard,Valid parentheses,high,2,yes,16,102,1.153,0.000091
+hard,HHTH vs THHH,max,2,yes,1606,1635,7.142,0.001008
+hard,HHTH vs THHH,high,2,yes,1389,1512,5.986,0.000934
+hard,Binary strings,max,2,yes,1782,1785,5.857,0.001098
+hard,Binary strings,high,2,yes,1310,1313,4.665,0.000815
+hard,"1,000 divisors",max,2,yes,4593,4597,16.039,0.002784
+hard,"1,000 divisors",high,2,yes,2876,2880,10.96,0.001754
+hard,Diameter-3 trees,max,2,yes,163,165,2.005,0.000130
+hard,Diameter-3 trees,high,2,yes,202,204,1.788,0.000153
+hard,Five-house puzzle,max,2,yes,760,762,3.543,0.000487
+hard,Five-house puzzle,high,2,yes,769,771,3.992,0.000492
+hard,Wildcard matching,high,3,yes,259,430,1.744,0.000290
+hard,Wildcard matching,max,3,yes,255,426,1.848,0.000288
+hard,Minimum window,high,3,yes,374,582,2.24,0.000383
+hard,Minimum window,max,3,yes,442,668,2.643,0.000434
+hard,Valid parentheses,high,3,yes,40,129,1.037,0.000108
+hard,Valid parentheses,max,3,yes,148,234,1.305,0.000171
+hard,HHTH vs THHH,high,3,yes,1154,1249,5.516,0.000777
+hard,HHTH vs THHH,max,3,yes,1990,2135,8.121,0.001308
+hard,Binary strings,high,3,yes,1819,1822,6.204,0.001120
+hard,Binary strings,max,3,yes,2751,2754,9.013,0.001679
+hard,"1,000 divisors",high,3,yes,3600,3604,14.433,0.002188
+hard,"1,000 divisors",max,3,yes,3403,3407,13.166,0.002070
+hard,Diameter-3 trees,high,3,yes,176,178,1.34,0.000138
+hard,Diameter-3 trees,max,3,yes,335,337,2.089,0.000233
+hard,Five-house puzzle,high,3,yes,658,660,3.628,0.000426
+hard,Five-house puzzle,max,3,yes,854,856,4.179,0.000543
+core,"3 or 5, not 7",high,1,yes,94,96,1.09,0.000093
+core,"3 or 5, not 7",max,1,yes,166,168,1.431,0.000136
+core,Truth-tellers,high,1,yes,291,295,1.925,0.000199
+core,Truth-tellers,max,1,yes,203,207,1.627,0.000146
+core,Generator close(),high,1,yes,167,215,1.578,0.000152
+core,Generator close(),max,1,yes,174,217,1.71,0.000153
+core,n + 1 a square,high,1,yes,131,133,1.271,0.000116
+core,n + 1 a square,max,1,yes,156,158,1.473,0.000131
+core,Unique substring,high,1,yes,125,229,1.352,0.000176
+core,Unique substring,max,1,yes,16,120,0.988,0.000111
+core,Digit 7 count,high,1,yes,157,160,1.382,0.000131
+core,Digit 7 count,max,1,yes,216,219,1.876,0.000166
+core,7 before 8,high,1,yes,109,207,1.776,0.000161
+core,7 before 8,max,1,yes,96,179,1.311,0.000144
+core,Meeting rooms,high,1,yes,1493,1629,7.237,0.001002
+core,Meeting rooms,max,1,yes,522,644,3.012,0.000411
+core,"3 or 5, not 7",max,2,yes,146,148,1.266,0.000124
+core,"3 or 5, not 7",high,2,yes,109,111,1.099,0.000102
+core,Truth-tellers,max,2,yes,203,207,1.64,0.000146
+core,Truth-tellers,high,2,yes,281,285,1.859,0.000193
+core,Generator close(),max,2,yes,220,265,1.897,0.000182
+core,Generator close(),high,2,yes,197,243,1.653,0.000169
+core,n + 1 a square,max,2,yes,183,185,1.643,0.000147
+core,n + 1 a square,high,2,yes,189,191,1.529,0.000150
+core,Unique substring,max,2,yes,59,166,1.284,0.000138
+core,Unique substring,high,2,yes,314,425,1.742,0.000294
+core,Digit 7 count,max,2,yes,195,198,1.395,0.000154
+core,Digit 7 count,high,2,yes,257,260,1.717,0.000191
+core,7 before 8,max,2,yes,119,198,1.575,0.000156
+core,7 before 8,high,2,yes,89,183,1.348,0.000147
+core,Meeting rooms,max,2,yes,1467,1629,11.867,0.001002
+core,Meeting rooms,high,2,yes,871,988,4.651,0.000617
+core,"3 or 5, not 7",high,3,yes,204,206,1.756,0.000159
+core,"3 or 5, not 7",max,3,yes,135,137,1.305,0.000118
+core,Truth-tellers,high,3,yes,356,360,2.023,0.000238
+core,Truth-tellers,max,3,yes,284,288,1.984,0.000195
+core,Generator close(),high,3,yes,255,305,1.928,0.000206
+core,Generator close(),max,3,yes,396,442,2.419,0.000288
+core,n + 1 a square,high,3,yes,165,167,3.663,0.000136
+core,n + 1 a square,max,3,yes,125,127,1.146,0.000112
+core,Unique substring,high,3,yes,123,227,1.231,0.000175
+core,Unique substring,max,3,yes,172,276,1.477,0.000204
+core,Digit 7 count,high,3,yes,184,187,1.561,0.000147
+core,Digit 7 count,max,3,yes,134,137,1.371,0.000117
+core,7 before 8,high,3,yes,108,197,1.448,0.000155
+core,7 before 8,max,3,yes,108,176,2.599,0.000133
+core,Meeting rooms,high,3,yes,144,297,1.738,0.000202
+core,Meeting rooms,max,3,yes,199,348,1.775,0.000233
+core,Domino tilings,high,1,yes,220,223,1.592,0.000170
+core,Domino tilings,max,1,yes,272,275,1.693,0.000201
+core,100 divisors,high,1,yes,692,695,2.958,0.000451
+core,100 divisors,max,1,yes,705,708,3.097,0.000459
+core,Expected cycles,high,1,yes,175,238,1.493,0.000178
+core,Expected cycles,max,1,yes,132,246,1.78,0.000183
+core,Domino tilings,max,2,yes,248,251,1.485,0.000187
+core,Domino tilings,high,2,yes,166,169,1.244,0.000137
+core,100 divisors,max,2,yes,677,680,3.181,0.000442
+core,100 divisors,high,2,yes,1389,1392,5.393,0.000869
+core,Expected cycles,max,2,yes,133,199,1.297,0.000155
+core,Expected cycles,high,2,yes,170,231,1.423,0.000174
+core,Domino tilings,high,3,yes,132,135,1.133,0.000117
+core,Domino tilings,max,3,yes,266,269,2.396,0.000197
+core,100 divisors,high,3,yes,798,801,3.27,0.000515
+core,100 divisors,max,3,yes,909,912,3.587,0.000581
+core,Expected cycles,high,3,yes,155,198,1.447,0.000154
+core,Expected cycles,max,3,yes,141,191,1.548,0.000150
+core,Pandigitals,high,1,yes,2378,2381,9.052,0.001465
+core,Pandigitals,max,1,yes,2487,2490,9.667,0.001531
+core,Regex matching,high,1,yes,221,378,2.006,0.000248
+core,Regex matching,max,1,yes,802,1048,3.876,0.000650
+core,Pandigitals,max,2,yes,2741,2744,10.361,0.001683
+core,Pandigitals,high,2,yes,2686,2689,10.665,0.001650
+core,Regex matching,max,2,yes,303,552,1.952,0.000353
+core,Regex matching,high,2,yes,296,537,1.989,0.000344
+core,Pandigitals,high,3,yes,2361,2364,9.606,0.001455
+core,Pandigitals,max,3,yes,4125,4128,14.836,0.002514
+core,Regex matching,high,3,yes,399,648,2.448,0.000410
+core,Regex matching,max,3,yes,916,1175,3.973,0.000726

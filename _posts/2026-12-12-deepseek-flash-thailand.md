@@ -1,10 +1,14 @@
 ---
 layout: post
 title: "DeepSeek Flash: direct vs OpenRouter vs Claude"
-meta: "Thailand"
+meta: "Thailand · updated Dec 15"
 ---
 
-*Updated 14 December 2026. Short version: direct DeepSeek at high thinking is my default. Particle AI Flex is the alternative I use for long agent runs. Direct Particle is cheaper again, but it is a separate account and pays Particle, not DeepSeek. Relace's cheap output is a trap on cache-heavy work.*
+**Short version:** direct DeepSeek at high thinking is my default. Particle AI Flex is the alternative I use for long agent runs. Direct Particle is cheaper again, but it is a separate account and pays Particle, not DeepSeek. Relace's cheap output is a trap on cache-heavy work.
+{: .short}
+
+* Contents
+{:toc .contents}
 
 Provider tables sell tokens per second. That is not what you feel. On a short turn you feel the first token. On a long run you feel the decode rate. On an agent loop you pay for the cache.
 
@@ -80,7 +84,7 @@ Direct DeepSeek at high thinking is the default:
 ```yaml
 # ~/.omp/agent/config.yml
 modelRoles:
-  default: deepseek/deepseek-v4-flash:high
+  default: deepseek/deepseek-flash:high
 ```
 
 It starts first, it is cheapest on my cache-heavy traffic, and it pays DeepSeek directly. That last part matters to me: the default should support the model, not just a middleman. The OpenRouter lanes are for experiments.
@@ -134,7 +138,7 @@ For hard one-shots I raise thinking:
 omp --thinking max
 ```
 
-Max does not buy reliable quality over high in the controlled studies. It costs more, runs slower and has a worse tail. I use it only when I will read the reasoning. High is the default; low is worth testing for routine work.
+Max did not beat high on accuracy in [my own test](/deepseek-flash-high-vs-max): 126 runs, every answer right at both, and max spent about a third more reasoning tokens on the hard tasks. I use it only when I will read the reasoning. High is the default; low is worth testing for routine work.
 
 I keep Relace for output-heavy batches with small context. I would use Ionstream if I needed standard-tier speed and was willing to pay 2.4x the real-mix cost. I stopped using Baseten Fast: 429s and cold starts.
 
