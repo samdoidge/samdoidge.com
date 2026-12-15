@@ -1,6 +1,15 @@
 /* The whole site's styles, inlined into every page by head/styles.html: one request a page.
    Plain CSS on purpose. GitHub Pages builds with an old Sass, which mangles min() and clamp(). */
 
+/* Headings where the system has no rounded face of its own. Safari uses ui-rounded and never asks
+   for this file, so it is not preloaded: a preload would make Safari fetch it for nothing. */
+@font-face {
+  font-family: Nunito;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/assets/fonts/nunito-800-latin.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light dark;
   --bg: #f7f7f5;
@@ -13,7 +22,7 @@
   --link: #cf1b0d; /* 5.13:1 on --bg. The logo's own red is 4.35:1, so it stays in the mark */
   --under: #818b98; /* the underline of a dark link: 3.22:1, as it is all that says link */
   --red: #e41f10;
-  --round: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --round: ui-rounded, 'SF Pro Rounded', Nunito, 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 }

@@ -26,7 +26,7 @@ GitHub Pages serves `/name` from `name.html`; a plain file server does not, so s
 
 ## Styles and the mark
 
-All styles live in `_includes/site.css` and are inlined into every page, so a page is one request. The S in the header is `_includes/mark.html`: the logo's own outline, revealed through a mask whose stroke is the letter's centreline (`tools/centreline.py` fits it from a render of `assets/img/logo.svg`).
+All styles live in `_includes/site.css` and are inlined into every page, so a page is one request, and one more for the heading font outside Safari. The S in the header is `_includes/mark.html`: the logo's own outline, revealed through a mask whose stroke is the letter's centreline (`tools/centreline.py` fits it from a render of `assets/img/logo.svg`).
 
 ## Parts a post can use
 
@@ -53,7 +53,7 @@ Or target specific gems: `... bundle update --conservative <gem> <gem>`.
 - **A link standing on its own line** is at least 44px tall to tap.
 - **Contrast:** text is at least 4.5:1 on whatever it sits on, in light and dark. An underline, a chart's marks and the focus ring are at least 3:1. Hairlines and frames are decoration and may be fainter.
 - **Every image says what it shows** in its alt text, every video has a title, and a post's headings start at `##`.
-- **Type:** headings in the rounded face, text in the system's sans, code in its mono. One text column, 680px at most, at 17px (19px on home on a wide screen).
+- **Type:** headings in a rounded face (the system's own in Safari, Nunito ExtraBold from `assets/fonts/` elsewhere), text in the system's sans, code in its mono. One text column, 680px at most, at 17px (19px on home on a wide screen).
 - **Sections:** a post's h2 sits on a hairline, so its parts show while scrolling.
 - **Sheets:** tables, code, figures and key numbers sit on a framed sheet (`--surface`, a `--line` border, 12px corners) as wide as the text. A table's headings are on a `--panel` band and its rows are striped. The layouts put the frame round every table, so a post only writes Markdown. A table too wide for a phone scrolls inside its frame.
 - **Motion:** only the mark moves, and not at all when the reader asks for reduced motion. No script.
