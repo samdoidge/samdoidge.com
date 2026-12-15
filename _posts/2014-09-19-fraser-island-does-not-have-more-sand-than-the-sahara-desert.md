@@ -6,7 +6,7 @@ title: Fraser Island does not have more sand than the Sahara desert
 My friend Neil mentioned the claim 'Fraser Island has more sand than the Sahara desert' when viewing footage of Fraser Island tonight, it sounded almost unbelievable.
 
 
-![no-margin](/assets/fraser-island.jpg)
+![A white sand beach and blue water on Fraser Island](/assets/fraser-island.jpg)
 
 Googling the claim, several results came up. Two Australian tourist sites stating this is a myth, while 2 tourist blogs recite the claim however there was no evidence presented.
 
@@ -28,7 +28,7 @@ Continental crust is around 50km thick. I realise these are rough figures but I 
 
 <b>Myth Busted.</b>
 
-##### Sources ######
+## Sources
 
 - [Geology.com](http://geology.com/records/largest-desert.shtml)
 - [Sand Facts](http://piecubed.co.uk/sand-facts/)

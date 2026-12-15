@@ -3,15 +3,15 @@
 
 :root {
   color-scheme: light dark;
-  --bg: #fbf9f6;
+  --bg: #f7f7f5;
   --surface: #ffffff; /* tables, code and figures: a sheet on the page */
-  --stripe: #fcfaf7;
-  --panel: #f2eee8;
-  --ink: #221e1b;
-  --muted: #6a625b;
-  --line: #e6e0d8;
-  --link: #cf1b0d; /* 5.24:1 on --bg. The logo's own red is 4.44:1, so it stays in the mark */
-  --under: #bab5b0; /* the underline of a dark link */
+  --stripe: #fafbfb;
+  --panel: #f0f1f3;
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d0d7de;
+  --link: #cf1b0d; /* 5.13:1 on --bg. The logo's own red is 4.35:1, so it stays in the mark */
+  --under: #818b98; /* the underline of a dark link: 3.22:1, as it is all that says link */
   --red: #e41f10;
   --round: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -20,15 +20,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171412;
-    --surface: #1d1917;
-  --stripe: #211d1a;
-  --panel: #2a2522;
-    --ink: #efe9e2;
-    --muted: #a69d93;
-    --line: #322c28;
+    --bg: #0d1117;
+    --surface: #161b22;
+  --stripe: #1a2028;
+  --panel: #21262d;
+    --ink: #e6edf3;
+    --muted: #8b949e;
+    --line: #30363d;
     --link: #ff7a66;
-    --under: #57524c;
+    --under: #6e7781;
   }
 }
 
@@ -89,6 +89,11 @@ a:hover {
   max-width: 720px;
   margin: 0 auto;
   padding: 20px 20px 72px;
+}
+
+/* A landmark for screen readers; its children sit on the grid themselves. */
+header {
+  display: contents;
 }
 
 .mark {
@@ -516,7 +521,7 @@ article h1,
 
 .dots .max {
   top: 19px;
-  background: var(--red);
+  border: 5px solid var(--red); /* a border, as high contrast mode drops backgrounds */
 }
 
 .axis .strip {

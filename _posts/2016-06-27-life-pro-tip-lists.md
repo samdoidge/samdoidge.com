@@ -8,7 +8,7 @@ Sharing a Pro Tip with you guys: Lists.
 
 Lists, specifically to-do lists, are very powerful. They allow us to take things off the mind, but them onto paper (or an app) and we now only have to remember one thing - to look at the list. This isn't just some rambling from a late-twenties aspiring entrepreneur; Leonardo Da Vinci was also a big user.
 
-![no-margin](/assets/leo-groceries.jpg)
+![An old handwritten grocery list, with a small drawing beside each item](/assets/leo-groceries.jpg)
 *A list by Leonardo Da Vinci. I love the care he has taken in drawing pictures of the groceries.*
 
 Richard Branson is also a big advocate. I include him as I read his autobiography - Losing My Virginity (the name still makes me smile) and the power and importance of lists was one of the biggest take-aways. He would speak to customers at airports and write down their feedback.

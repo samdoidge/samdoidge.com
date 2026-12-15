@@ -4,7 +4,7 @@
 
 <body{% if page.url == "/" %} class="home"{% elsif page.layout == "post" %} class="reading"{% endif %}>
   <div class="wrap">
-    {% include header.html %}
+    <header>{% include header.html %}</header>
 
     <main>
       {{ content }}

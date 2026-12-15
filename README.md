@@ -51,6 +51,8 @@ Or target specific gems: `... bundle update --conservative <gem> <gem>`.
 - **Links** are the colour of the text around them and always underlined, thinly. The underline is red in text and on the contact lines, and grey on links that move around the site (a post's title in a list, newer and older, every post). Any link turns red under the pointer. The mark and the name beside it are the way home and are not underlined.
 - **Navigation:** the mark and the name lead home from every page. A short list of posts ends with the way to all of them: under home's list, and beside a post's newer and older. A list shows each year once, under a hairline. The contact lines close every page, from the default layout.
 - **A link standing on its own line** is at least 44px tall to tap.
+- **Contrast:** text is at least 4.5:1 on whatever it sits on, in light and dark. An underline, a chart's marks and the focus ring are at least 3:1. Hairlines and frames are decoration and may be fainter.
+- **Every image says what it shows** in its alt text, every video has a title, and a post's headings start at `##`.
 - **Type:** headings in the rounded face, text in the system's sans, code in its mono. One text column, 680px at most, at 17px (19px on home on a wide screen).
 - **Sections:** a post's h2 sits on a hairline, so its parts show while scrolling.
 - **Sheets:** tables, code, figures and key numbers sit on a framed sheet (`--surface`, a `--line` border, 12px corners) as wide as the text. A table's headings are on a `--panel` band and its rows are striped. The layouts put the frame round every table, so a post only writes Markdown. A table too wide for a phone scrolls inside its frame.

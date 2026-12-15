@@ -11,7 +11,7 @@ As for the actual mechanism, people like Tucker Goodrich explain why in the vide
 The below is the best video to start with:
 
 <div class='embed-container'>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/A472KZtxI5M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/A472KZtxI5M" title="Video: Why Did We All Get Sick? The Nutritional Transition" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
 Tucker's breakdown of a recent paper show that [seed oils are likely to be the what makes the potato category so fattening](https://yelling-stop.blogspot.com/2021/10/whats-most-fattening-food.html), as normal potatoes which aren't fried are listening as far less fattening.
@@ -26,13 +26,13 @@ High linoleic acid diet = seed oils in the above.
 
 
 <div class='embed-container'>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/DyVwn0kRGJs?start=4517" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/DyVwn0kRGJs?start=4517" title="Video: seed oils and mitochondria" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
 
 Dr Catherine Shanahan has an interesting article on the topic and [identifies high polyunsaturated seed oils](https://drcate.com/the-hateful-eight-enemy-fats-that-destroy-your-health/)
 
-#### Athletic performance:
+## Athletic performance:
 
 > In summary, this study demonstrates a specific contribution of n-6 PUFA-rich oils like CO to the loss of spontaneous physical activity and insulin sensitivity in mice. If these data hold true for humans, this study could provide a novel link between recent increases in dietary n-6 PUFA to sedentary behaviour and the development of insulin resistance in the Western world.
 
@@ -44,7 +44,7 @@ Dr Catherine Shanahan has an interesting article on the topic and [identifies hi
 [Sports Nutrition: Ditching High PUFA Seed Oil (aka Vegetable Oil) Will Help Athletes Perform Better](https://www.youtube.com/watch?v=iky9iFpUAx4)
 
 
-#### Which oils to avoid?
+## Which oils to avoid?
 Those containing high polyunsaturated fats (PUFAs):
 * Grapeseed oil
 * Rapeseed oil
@@ -54,7 +54,7 @@ Those containing high polyunsaturated fats (PUFAs):
 * Sunflower oil
 
 
-#### What should you have instead?
+## What should you have instead?
 * Butter
 * Coconut oil
 * Olive oil (within reason - it still has a decent amount of polyunsaturated fats)
